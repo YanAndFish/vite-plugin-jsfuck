@@ -1,0 +1,29 @@
+{
+  "name": "vite-plugin-jsfuck",
+  "version": "0.1.0",
+  "description": "Vite 8 (Rolldown) compiler plugin that compiles production JS bundles into pure 6-character JSFuck ([]()!+)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@vite-plugin-jsfuck/core": "workspace:*",
+    "rolldown-plugin-jsfuck": "workspace:*"
+  },
+  "peerDependencies": {
+    "vite": "^8.0.0"
+  },
+  "license": "MIT"
+}

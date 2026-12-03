@@ -1,0 +1,26 @@
+{
+  "name": "vite-plugin-jsfuck-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter '!playground' build",
+    "build:all": "pnpm build && pnpm --filter playground build",
+    "dev": "pnpm --filter playground dev",
+    "build:playground": "pnpm --filter playground build",
+    "preview:playground": "pnpm --filter playground preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "rolldown": "^1.0.0-rc.0",
+    "typescript": "^5.8.3",
+    "vite": "^8.0.0",
+    "vitest": "^4.0.0"
+  }
+}

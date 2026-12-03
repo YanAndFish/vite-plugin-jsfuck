@@ -1,0 +1,22 @@
+{
+  "name": "@vite-plugin-jsfuck/core",
+  "version": "0.1.0",
+  "description": "Pure 6-character JSFuck compiler engine with classic, compact (LZSS + 4-token), and deflate modes",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "license": "MIT"
+}

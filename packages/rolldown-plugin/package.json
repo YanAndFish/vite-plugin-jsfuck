@@ -1,0 +1,28 @@
+{
+  "name": "rolldown-plugin-jsfuck",
+  "version": "0.1.0",
+  "description": "Rolldown output plugin that compiles minified JS chunks into pure 6-character JSFuck ([]()!+)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@vite-plugin-jsfuck/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "rolldown": ">=1.0.0-beta.1"
+  },
+  "license": "MIT"
+}
