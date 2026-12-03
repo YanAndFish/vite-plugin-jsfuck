@@ -219,3 +219,48 @@
   color: #fca5a5;
   font-size: 0.9rem;
 }
+
+.chunk-list {
+  margin: 0 0 0.9rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  background: #0d121c;
+  border: 1px solid #1f293b;
+}
+
+.chunk-list-title {
+  font-size: 0.8rem;
+  color: #8896aa;
+  margin-bottom: 0.45rem;
+}
+
+.chunk-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.chunk-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.chunk-meta {
+  color: #86efac;
+  font-size: 0.78rem;
+}
+
+.lazy-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+

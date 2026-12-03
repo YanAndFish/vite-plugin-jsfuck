@@ -10,13 +10,35 @@ function resolveMode(raw: string | undefined): JSFuckMode {
   return 'compact';
 }
 
+const singleChunk = process.env.JSFUCK_SINGLE === '1';
+
 export default defineConfig({
+  build: singleChunk
+    ? undefined
+    : {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [
+                {
+                  name: 'react-vendor',
+                  test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                },
+                {
+                  name: 'jsfuck-core',
+                  test: /packages[\\/]core[\\/]/,
+                },
+              ],
+            },
+          },
+        },
+      },
   plugins: [
     react(),
     jsfuck({
       enabled: process.env.JSFUCK_DISABLE !== '1',
       mode: resolveMode(process.env.JSFUCK_MODE),
-      singleChunk: true,
+      singleChunk,
       verify: true,
       report: true,
     }),

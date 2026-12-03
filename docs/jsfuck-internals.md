@@ -71,5 +71,17 @@ Vite 8 底层采用 Rolldown，输出管线顺序为：
      ```
   最终产物依然 **100% 严格仅包含 `[]()!+`**，而完整 React 应用体积从 ~150 MB 缩减到约 **~1.5–2 MB**（Gzip 后仅几十 KB），且**完全同步执行**。
 
-### 难题三：ESM 静态 `import`/`export` 限制
-`Function(...)()` 内部不允许顶层 `import`/`export` 或 `import.meta`。`vite-plugin-jsfuck` 默认开启 `singleChunk: true`，通过 Vite 8 / Rolldown 的 `build.rolldownOptions.output.codeSplitting: false` 自动将应用打包为单个自包含入口 Chunk，并在插件内检测静态 ESM 语法以防误用。
+### 难题三：多文件拆包（Code Splitting）与 `React.lazy` 懒加载
+`Function(...)()` 内部无法直接执行静态 `import` / `export` 或 `import.meta`。为了让**多文件拆包、公共 vendor 抽离、多入口以及 `React.lazy(() => import(...))`** 全部工作，且**每一个落盘 `.js` 文件依然 100% 严格仅包含 `[]()!+`**，我们实现了 **AST 级依赖重写 + 纯 6 字符 `Blob` ESM 桥接加载器**：
+
+1. **构建期（`generateBundle`）使用 Rolldown 内置 `this.parse`（Rust Oxc 解析器）精确遍历 AST**：
+   - 将每个 Chunk 内部的静态 `import ... from './vendor-xxx.js'`、`export ... from` 源路径替换为确定性占位符 `__JSF_DEP_URL_N__`；
+   - 将动态 `import('./LazyLab-xxx.js')` 精确替换为 `globalThis.__JSF__.i("assets/LazyLab-xxx.js")`；
+   - 将 `import.meta.url` 替换为 `globalThis.__JSF__.u(fileName)`（确保 `new URL(..., import.meta.url)` 仍解析到真实 HTTP 路径而非 `blob:`）。
+2. **所有 Chunk 统一编译为 100% 纯 6 字符 `[]()!+`**：
+   - 非入口 Chunk（`vendor`、动态分片）：执行时将 `[staticDeps, rewrittenSource]` 注册到 `globalThis.__JSF__.m`；
+   - 入口 Chunk：内置约 1 KB 的轻量自举加载器，并发 `fetch` 并解码静态依赖的纯 6 字符文件，自底向上创建 `Blob` ESM URL（在 Node 环境自动回退为 `data:text/javascript;base64,...`），最后调用原生 `import(entryBlobUrl)` 启动。
+3. **真正的按需懒加载与单例保障**：
+   - `React.lazy` 对应的纯 6 字符分片在用户触发前**不会发起网络请求**；
+   - `entry` 与 `LazyLab` 静态依赖指向同一个 `react-vendor` 的 `Blob` URL，浏览器原生 ESM 模块缓存确保 React 全局单例完全一致。
+   - 若用户只需要单文件零 `Blob` 同步执行，也可通过 `singleChunk: true` 一键切换。

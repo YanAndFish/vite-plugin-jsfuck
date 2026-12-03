@@ -26,7 +26,7 @@ vite-plugin-jsfuck/
   - `classic`: Faithful character-by-character JSFuck modernized with `btoa` + `String.fromCharCode` (no deprecated Annex B `escape`/`unescape`/`italics`).
   - `deflate`: Raw deflate + native `DecompressionStream('deflate-raw')` async mode.
 - **Balanced AST Concatenation**: Caps `+` expression recursion depth to $O(\log N)$ so massive bundles never overflow JS engine parser stacks.
-- **Zero-Config Single-Chunk Vite 8 Support**: Automatically sets `build.rolldownOptions.output.codeSplitting: false` during build so React apps compile into a self-contained pure-JSFuck entry bundle.
+- **Full Multi-File Code Splitting & `React.lazy`**: Supports vendor splitting, multiple entry points, and dynamic `import()` lazy chunks — while keeping **every emitted `.js` file** 100% strictly `[]()!+` via Rolldown's built-in AST parser (`this.parse`) + a tiny `Blob` ESM bridge loader (or opt into `singleChunk: true` for single-file synchronous execution).
 
 ## Quick Start
 
@@ -43,7 +43,7 @@ export default defineConfig({
     react(),
     jsfuck({
       mode: 'compact', // 'compact' | 'classic' | 'deflate'
-      singleChunk: true,
+      singleChunk: false, // supports multi-file code splitting & React.lazy by default
       verify: true,
       report: true,
     }),
